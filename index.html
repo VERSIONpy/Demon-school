@@ -1,287 +1,545 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Welcome to Demon School</title>
-  <style>
-    /*
-      Demon School - Simple, Scary, and Elegant
-      Beginner-friendly internal CSS
-    */
-    :root {
-      --primary: #0b1f3a;
-      --secondary: #123a6b;
-      --accent: #caa445;
-      --light: #f5f7fb;
-      --dark: #0a0a0a;
-    }
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Demon School</title>
 
+  <!--
+    Internal CSS:
+    Everything for the page design is written here so this project stays in one file.
+  -->
+  <style>
+    /* Basic reset keeps spacing predictable in every browser. */
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
     }
 
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
       font-family: Arial, Helvetica, sans-serif;
-      background: var(--dark);
-      color: var(--light);
       line-height: 1.6;
+      color: #f8fbff;
+      background: #080719;
     }
 
+    /* Reusable section spacing. */
+    section {
+      padding: 80px 8%;
+    }
+
+    /* Header and navigation menu. */
     header {
-      background: linear-gradient(135deg, var(--primary), var(--secondary));
-      color: var(--light);
-      padding: 20px;
       position: sticky;
       top: 0;
-      z-index: 1000;
+      z-index: 10;
+      background: rgba(8, 7, 25, 0.94);
+      border-bottom: 2px solid #8df542;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
     }
 
-    .header-container {
-      max-width: 1100px;
-      margin: 0 auto;
+    nav {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 20px;
-      flex-wrap: wrap;
-    }
-
-    .logo-title {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .logo-title img {
-      width: 60px;
-      height: 60px;
-      object-fit: contain;
-      border-radius: 8px;
-      border: 2px solid var(--accent);
-      background: #111;
-    }
-
-    nav ul {
-      list-style: none;
-      display: flex;
-      gap: 16px;
-      flex-wrap: wrap;
-    }
-
-    nav a {
-      color: var(--light);
-      text-decoration: none;
-      padding: 8px 12px;
-      border-radius: 6px;
-      transition: background 0.3s, color 0.3s;
-    }
-
-    nav a:hover {
-      background: var(--accent);
-      color: var(--dark);
-    }
-
-    .section {
-      padding: 60px 20px;
       max-width: 1100px;
       margin: 0 auto;
+      padding: 16px 8%;
     }
 
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: #ffffff;
+    }
+
+    .logo-art {
+      width: min(260px, 52vw);
+      height: auto;
+      display: block;
+      filter: drop-shadow(0 0 12px rgba(180, 255, 57, 0.55));
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 20px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: #e9f7ff;
+      font-weight: bold;
+      text-decoration: none;
+      transition: color 0.3s, text-shadow 0.3s;
+    }
+
+    .nav-links a:hover {
+      color: #b4ff39;
+      text-shadow: 0 0 10px #b4ff39;
+    }
+
+    /* Home section with spooky school banner. */
     .home {
-      text-align: center;
+      min-height: 88vh;
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      align-items: center;
+      gap: 42px;
+      background:
+        radial-gradient(circle at 15% 20%, rgba(141, 245, 66, 0.16), transparent 28%),
+        radial-gradient(circle at 85% 25%, rgba(54, 224, 255, 0.16), transparent 24%),
+        linear-gradient(135deg, #101036, #2c1455 58%, #090717);
+      overflow: hidden;
+    }
+
+    .home h1 {
+      font-size: clamp(2.3rem, 6vw, 4.8rem);
+      line-height: 1.05;
+      margin-bottom: 20px;
+      color: #ffffff;
+      text-shadow: 4px 4px 0 #4b247d, 0 0 22px rgba(180, 255, 57, 0.35);
+    }
+
+    .home p {
+      max-width: 620px;
+      margin-bottom: 26px;
+      color: #dcecff;
+      font-size: 1.08rem;
+    }
+
+    .button-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    button,
+    .hero-link {
+      border: 0;
+      border-radius: 8px;
+      padding: 13px 20px;
+      color: #08101a;
+      background: #b4ff39;
+      font-size: 1rem;
+      font-weight: 800;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform 0.3s, background 0.3s, box-shadow 0.3s;
+    }
+
+    button:hover,
+    .hero-link:hover {
+      transform: translateY(-3px);
+      background: #36e0ff;
+      box-shadow: 0 12px 25px rgba(54, 224, 255, 0.25);
     }
 
     .banner {
-      width: 100%;
-      max-width: 900px;
-      margin: 20px auto;
-      border-radius: 12px;
-      border: 3px solid var(--accent);
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+      position: relative;
+      min-height: 360px;
+      border: 3px solid rgba(180, 255, 57, 0.85);
+      border-radius: 16px;
+      background:
+        linear-gradient(rgba(10, 8, 35, 0.08), rgba(10, 8, 35, 0.52)),
+        url("https://images.unsplash.com/photo-1518005020951-eccb494ad742?auto=format&fit=crop&w=900&q=80");
+      background-position: center;
+      background-size: cover;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45), 0 0 32px rgba(141, 245, 66, 0.24);
+      overflow: hidden;
     }
 
-    .btn {
-      background: var(--accent);
-      color: var(--dark);
-      border: none;
-      padding: 12px 20px;
-      border-radius: 8px;
-      cursor: pointer;
-      font-weight: bold;
-      transition: transform 0.2s, background 0.3s;
+    .banner::before {
+      content: "Welcome to";
+      position: absolute;
+      top: 22px;
+      left: 22px;
+      color: #b4ff39;
+      font-weight: 900;
+      text-transform: uppercase;
+      text-shadow: 2px 2px 0 #52268e, 0 0 12px #000000;
     }
 
-    .btn:hover {
-      transform: translateY(-2px);
-      background: #e0b950;
+    .banner::after {
+      content: "Demon School!";
+      position: absolute;
+      left: 22px;
+      bottom: 22px;
+      color: #ffffff;
+      font-size: 2.1rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      text-shadow: 3px 3px 0 #52268e, 0 0 16px #b4ff39;
     }
 
-    .courses-list {
+    .moon {
+      position: absolute;
+      right: 30px;
+      top: 32px;
+      width: 78px;
+      height: 78px;
+      background: #fff7b8;
+      border-radius: 50%;
+      box-shadow: 0 0 28px rgba(255, 247, 184, 0.65);
+    }
+
+    .bat {
+      position: absolute;
+      right: 115px;
+      top: 92px;
+      font-size: 2.3rem;
+      transform: rotate(-10deg);
+    }
+
+    /* Shared card style for content sections. */
+    .section-card {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 34px;
+      border: 1px solid rgba(54, 224, 255, 0.22);
+      border-radius: 14px;
+      background: rgba(18, 16, 48, 0.92);
+      box-shadow: 0 16px 35px rgba(0, 0, 0, 0.28);
+    }
+
+    h2 {
+      margin-bottom: 18px;
+      color: #b4ff39;
+      font-size: clamp(1.8rem, 4vw, 2.5rem);
+      text-shadow: 2px 2px 0 #4b247d;
+    }
+
+    .about {
+      background: #0c0b24;
+    }
+
+    .about p {
+      color: #dcecff;
+      font-size: 1.05rem;
+    }
+
+    .courses {
+      background:
+        linear-gradient(rgba(8, 7, 25, 0.92), rgba(8, 7, 25, 0.92)),
+        repeating-linear-gradient(45deg, #22124a 0 12px, #121030 12px 24px);
+    }
+
+    .course-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 16px;
-      margin-top: 20px;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      margin-top: 24px;
     }
 
     .course-card {
-      background: #111926;
-      padding: 16px;
-      border-radius: 10px;
-      border: 1px solid var(--secondary);
+      padding: 24px;
+      border: 1px solid rgba(180, 255, 57, 0.35);
+      border-radius: 12px;
+      background: #15133b;
+      transition: transform 0.3s, border-color 0.3s;
+    }
+
+    .course-card:hover {
+      transform: translateY(-6px);
+      border-color: #36e0ff;
+    }
+
+    .course-card h3 {
+      margin-bottom: 10px;
+      color: #36e0ff;
+    }
+
+    .contact {
+      background: #0c0b24;
     }
 
     form {
       display: grid;
-      gap: 12px;
-      max-width: 500px;
+      gap: 16px;
+      margin-top: 20px;
     }
 
-    input, textarea {
-      padding: 10px;
-      border-radius: 6px;
-      border: 1px solid #333;
-      background: #0f1218;
-      color: var(--light);
+    label {
+      font-weight: bold;
+      color: #f8fbff;
+    }
+
+    input,
+    textarea {
+      width: 100%;
+      margin-top: 6px;
+      padding: 13px;
+      color: #ffffff;
+      background: #0b0a21;
+      border: 1px solid rgba(54, 224, 255, 0.45);
+      border-radius: 8px;
+      font: inherit;
+    }
+
+    input:focus,
+    textarea:focus {
+      outline: 2px solid #b4ff39;
+      border-color: #b4ff39;
+    }
+
+    textarea {
+      min-height: 130px;
+      resize: vertical;
     }
 
     footer {
+      padding: 22px 8%;
+      color: #dcecff;
       text-align: center;
-      padding: 20px;
-      background: #0b0b0b;
-      border-top: 1px solid #222;
+      background: #080719;
+      border-top: 2px solid #8df542;
     }
 
-    /* Responsive design for small screens */
-    @media (max-width: 600px) {
-      .header-container {
+    /* Responsive design for tablets and mobile phones. */
+    @media (max-width: 850px) {
+      nav,
+      .nav-links {
         flex-direction: column;
-        align-items: flex-start;
       }
-      nav ul {
-        flex-direction: column;
-        width: 100%;
+
+      .logo-art {
+        width: min(240px, 74vw);
       }
-      nav a {
-        display: block;
-        width: 100%;
+
+      .home {
+        grid-template-columns: 1fr;
+        padding-top: 56px;
+      }
+
+      .banner {
+        min-height: 300px;
+      }
+
+      .course-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 520px) {
+      section {
+        padding: 56px 6%;
+      }
+
+      .nav-links {
+        gap: 10px;
+      }
+
+      .logo-art {
+        width: min(210px, 82vw);
+      }
+
+      .section-card {
+        padding: 24px;
+      }
+
+      .banner::after {
+        font-size: 1.55rem;
       }
     }
   </style>
 </head>
 <body>
-  <!-- Header Section -->
+  <!-- Header with school name and navigation menu. -->
   <header>
-    <div class="header-container">
-      <div class="logo-title">
-        <!-- Placeholder logo file name: logo.png -->
-        <img src="logo.png" alt="Demon School Logo" />
-        <h1>Demon School</h1>
-      </div>
-      <nav>
-        <ul>
-          <li><a href="#home">Home</a></li>
-          <li><a href="#about">About</a></li>
-          <li><a href="#courses">Courses</a></li>
-          <li><a href="#contact">Contact</a></li>
-        </ul>
-      </nav>
-    </div>
+    <nav>
+      <a class="logo" href="#home" aria-label="Demon School home">
+        <!-- Inline SVG logo inspired by the provided webpage logo image. -->
+        <svg class="logo-art" viewBox="0 0 520 170" role="img" aria-labelledby="logoTitle logoDesc">
+          <title id="logoTitle">Demon School logo</title>
+          <desc id="logoDesc">A bright green, yellow, white, and pink spooky anime-style school logo.</desc>
+
+          <defs>
+            <filter id="logoOutline" x="-12%" y="-25%" width="124%" height="150%">
+              <feMorphology in="SourceAlpha" operator="dilate" radius="5" result="thickLine"></feMorphology>
+              <feFlood flood-color="#05040d" result="outlineColor"></feFlood>
+              <feComposite in="outlineColor" in2="thickLine" operator="in" result="outline"></feComposite>
+              <feMerge>
+                <feMergeNode in="outline"></feMergeNode>
+                <feMergeNode in="SourceGraphic"></feMergeNode>
+              </feMerge>
+            </filter>
+
+            <linearGradient id="greenGlow" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#c8ff33"></stop>
+              <stop offset="42%" stop-color="#35e649"></stop>
+              <stop offset="100%" stop-color="#00c97a"></stop>
+            </linearGradient>
+
+            <linearGradient id="goldGlow" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#fff451"></stop>
+              <stop offset="100%" stop-color="#ffc400"></stop>
+            </linearGradient>
+          </defs>
+
+          <g filter="url(#logoOutline)">
+            <path d="M276 16 C304 27 312 49 298 70 C318 56 337 61 348 80 C326 83 310 96 304 118 C293 97 275 89 253 95 C265 76 266 53 254 32 Z" fill="url(#greenGlow)"></path>
+            <path d="M392 18 C420 29 425 52 411 70 C432 60 450 68 461 87 C438 88 423 99 415 120 C405 99 387 90 367 96 C378 76 378 50 366 32 Z" fill="url(#greenGlow)"></path>
+            <path d="M74 54 L112 54 L112 96 L127 96 L127 133 L75 133 C57 133 43 121 43 104 L43 85 C43 68 56 54 74 54 Z" fill="url(#goldGlow)"></path>
+            <text x="19" y="54" fill="#b4ff39" font-family="Arial Black, Impact, sans-serif" font-size="28" font-weight="900">魔入り</text>
+            <text x="18" y="89" fill="#ffffff" font-family="Arial Black, Impact, sans-serif" font-size="25" font-weight="900">ました!</text>
+            <text x="118" y="111" fill="url(#goldGlow)" font-family="Arial Black, Impact, sans-serif" font-size="95" font-weight="900">人</text>
+            <text x="196" y="92" fill="url(#greenGlow)" font-family="Arial Black, Impact, sans-serif" font-size="82" font-weight="900">間</text>
+            <text x="310" y="105" fill="url(#greenGlow)" font-family="Arial Black, Impact, sans-serif" font-size="64" font-weight="900">くん</text>
+            <path d="M157 128 C196 150 243 145 278 125 C304 145 354 143 389 126 C370 153 321 160 278 142 C239 160 187 157 157 128 Z" fill="#ffffff"></path>
+            <text x="171" y="153" fill="#ff4bb8" font-family="Arial Black, Impact, sans-serif" font-size="27" font-weight="900" letter-spacing="8">IRUMA-KUN</text>
+          </g>
+        </svg>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#courses">Courses</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
   </header>
 
-  <!-- Home Section -->
-  <section id="home" class="section home">
-    <h2>Welcome to Demon School!</h2>
-    <p>Where knowledge meets mystery and elegance in a spooky learning environment.</p>
-    <img
-      class="banner"
-      src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1200&q=80"
-      alt="Scary elegant school banner"
-    />
-    <button class="btn" id="welcomeBtn">Click for a Welcome</button>
-  </section>
+  <main>
+    <!-- Home section with a welcome message and banner image. -->
+    <section id="home" class="home">
+      <div>
+        <h1>Welcome to Demon School!</h1>
+        <p>
+          Step through the glowing gates of Demon School, where brave students learn magic,
+          friendship, courage, and just enough spooky skills to survive the school day.
+        </p>
 
-  <!-- About Section -->
-  <section id="about" class="section">
-    <h2>About Demon School</h2>
-    <p>
-      Demon School is a unique academy designed for curious minds who love the mysterious and the magical.
-      We blend tradition with modern learning in a rich, elegant, and spooky setting.
-    </p>
-  </section>
+        <div class="button-row">
+          <a class="hero-link" href="#courses">Explore Courses</a>
+          <button type="button" id="welcomeButton">Magic Welcome</button>
+        </div>
+      </div>
 
-  <!-- Courses Section -->
-  <section id="courses" class="section">
-    <h2>Courses</h2>
-    <div class="courses-list">
-      <div class="course-card">
-        <h3>Dark Arts 101</h3>
-        <p>Learn the basics of mystical history and ancient spells.</p>
+      <div class="banner" role="img" aria-label="Spooky school tower under a glowing moon">
+        <span class="moon"></span>
+        <span class="bat" aria-hidden="true">^V^</span>
       </div>
-      <div class="course-card">
-        <h3>Shadow Science</h3>
-        <p>Explore the science behind eerie phenomena and hidden realms.</p>
-      </div>
-      <div class="course-card">
-        <h3>Elegant Enchantments</h3>
-        <p>Master refined techniques for powerful, graceful magic.</p>
-      </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- Contact Section -->
-  <section id="contact" class="section">
-    <h2>Contact Us</h2>
-    <form id="contactForm">
-      <input type="text" id="name" placeholder="Your Name" />
-      <input type="email" id="email" placeholder="Your Email" />
-      <textarea id="message" rows="5" placeholder="Your Message"></textarea>
-      <button type="submit" class="btn">Send Message</button>
-    </form>
-  </section>
+    <!-- About section describing the school. -->
+    <section id="about" class="about">
+      <div class="section-card">
+        <h2>About Our School</h2>
+        <p>
+          Demon School is an elegant academy inspired by magical anime school adventures.
+          Our classrooms are bright, strange, and mysterious, but every lesson is built around
+          teamwork, confidence, creativity, and kindness. New students are welcome, even if they
+          are nervous about meeting magical classmates.
+        </p>
+      </div>
+    </section>
+
+    <!-- Courses section with at least three courses. -->
+    <section id="courses" class="courses">
+      <div class="section-card">
+        <h2>Our Courses</h2>
+        <div class="course-grid">
+          <article class="course-card">
+            <h3>Beginner Magic</h3>
+            <p>Learn simple spells, classroom safety, and how to control your magical energy.</p>
+          </article>
+
+          <article class="course-card">
+            <h3>Demon World History</h3>
+            <p>Explore legends, ancient schools, famous leaders, and mysterious academy traditions.</p>
+          </article>
+
+          <article class="course-card">
+            <h3>Monster Arts</h3>
+            <p>Practice drawing, costume design, dramatic storytelling, and spooky stage performance.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact section with a form. -->
+    <section id="contact" class="contact">
+      <div class="section-card">
+        <h2>Contact Us</h2>
+        <p>Send a message to the school office. Our magical staff will reply soon.</p>
+
+        <form id="contactForm" novalidate>
+          <label for="name">
+            Name
+            <input type="text" id="name" name="name" placeholder="Enter your name">
+          </label>
+
+          <label for="email">
+            Email
+            <input type="email" id="email" name="email" placeholder="Enter your email">
+          </label>
+
+          <label for="message">
+            Message
+            <textarea id="message" name="message" placeholder="Write your message"></textarea>
+          </label>
+
+          <button type="submit">Send Message</button>
+        </form>
+      </div>
+    </section>
+  </main>
 
   <footer>
-    <p>&copy; 2026 Demon School. All rights reserved.</p>
+    <p>&copy; 2026 Demon School. A simple spooky school project.</p>
   </footer>
 
+  <!--
+    Internal JavaScript:
+    This validates the contact form and adds one small interactive button.
+  -->
   <script>
-    // Simple interactive welcome button
-    const welcomeBtn = document.getElementById("welcomeBtn");
-    welcomeBtn.addEventListener("click", () => {
-      alert("Welcome to our school!");
-    });
+    // Select the form and input fields from the page.
+    const contactForm = document.getElementById("contactForm");
+    const nameInput = document.getElementById("name");
+    const emailInput = document.getElementById("email");
+    const messageInput = document.getElementById("message");
+    const welcomeButton = document.getElementById("welcomeButton");
 
-    // Form validation for contact section
-    const form = document.getElementById("contactForm");
-    form.addEventListener("submit", (e) => {
-      e.preventDefault();
-
-      // Get form values
-      const name = document.getElementById("name").value.trim();
-      const email = document.getElementById("email").value.trim();
-      const message = document.getElementById("message").value.trim();
-
-      // Basic email pattern
+    // This function checks if an email looks valid.
+    function isValidEmail(email) {
       const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      return emailPattern.test(email);
+    }
 
-      // Validate inputs
-      if (!name || !email || !message) {
-        alert("Please fill out all fields.");
+    // Validate the contact form when the user clicks Send Message.
+    contactForm.addEventListener("submit", function (event) {
+      event.preventDefault();
+
+      const name = nameInput.value.trim();
+      const email = emailInput.value.trim();
+      const message = messageInput.value.trim();
+
+      if (name === "" || email === "" || message === "") {
+        alert("Please fill in all fields before sending your message.");
         return;
       }
 
-      if (!emailPattern.test(email)) {
+      if (!isValidEmail(email)) {
         alert("Please enter a valid email address.");
         return;
       }
 
-      // Success alert
-      alert("Thank you! Your message has been sent.");
+      alert("Your message has been sent successfully. Welcome to Demon School!");
+      contactForm.reset();
+    });
 
-      // Clear form after submission
-      form.reset();
+    // Simple interactive feature for the home section.
+    welcomeButton.addEventListener("click", function () {
+      alert("Welcome to our school!");
     });
   </script>
 </body>
